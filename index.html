@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151c22">
+  <meta name="description" content="Deep Focus OS — a quieter place to study, make things, and take a break.">
+  <title>Deep Focus OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="desktop" id="app">
+    <div class="backdrop"></div>
+    <div class="ambient"></div>
+
+    <header class="topbar">
+      <div class="brand"><span class="brandmark"></span> DEEP FOCUS <span class="brand-muted">/ DESKTOP</span></div>
+      <div class="topright"><span>PERSONAL WORKSPACE</span><span id="topclock">--:--</span><span class="status-dot" title="Ready"></span></div>
+    </header>
+
+    <section class="desk" aria-label="Desktop">
+      <div class="desktopnote">
+        <div class="eyebrow">Your space, your pace</div>
+        <h1>A little more<br>room to think.</h1>
+        <p>A quieter place to study, make things, and take a break when you need one.</p>
+      </div>
+      <div class="dateblock">
+        <div class="bigclock" id="bigclock">--:--</div>
+        <div class="longdate" id="longdate">YOUR DAY STARTS HERE</div>
+      </div>
+      <nav class="launchers" aria-label="Open apps">
+        <button class="launcher" data-open="study"><span class="launchicon">◷</span><span class="launchtext"><b>Study room</b><small>Focus and notes</small></span></button>
+        <button class="launcher" data-open="game"><span class="launchicon">♧</span><span class="launchtext"><b>Game room</b><small>Take a breather</small></span></button>
+        <button class="launcher" data-open="ai"><span class="launchicon">✳</span><span class="launchtext"><b>AI desk</b><small>Think it through</small></span></button>
+        <button class="launcher" data-open="files"><span class="launchicon">▤</span><span class="launchtext"><b>Library</b><small>Your saved work</small></span></button>
+      </nav>
+      <div class="sidequote">“Almost everything will work again if you unplug it for a few minutes.”<span>Anne Lamott</span></div>
+    </section>
+
+    <section class="window" id="study" aria-label="Study room" aria-hidden="true">
+      <div class="titlebar"><div class="winname"><i>◷</i> Study room</div><div class="wincontrols"><button data-min aria-label="Minimize">—</button><button data-close class="close" aria-label="Close">×</button></div></div>
+      <div class="content">
+        <div class="eyebrow">Make some progress</div><h2>Time well spent.</h2>
+        <p class="sub">Settle in, choose a task, and give it your attention.</p>
+        <div class="panel">
+          <div class="sectionlabel centered">FOCUS SESSION · 40 MINUTES</div>
+          <div class="timer" id="timer">40:00</div>
+          <div class="progress"><span id="progress"></span></div>
+          <div class="row centered"><button class="action" id="startTimer">Start session</button><button class="action soft" id="resetTimer">Reset</button><button class="action soft" id="endTimer">Finish</button></div>
+          <div class="timerstatus" id="timerstatus">Ready when you are.</div>
+        </div>
+        <div class="row between section-heading"><b>A place for your thoughts</b><button class="action soft" id="toFiles">Open library</button></div>
+        <textarea id="studyinput" placeholder="Paste your class notes, study guide, or anything you want to work on..."></textarea>
+        <div class="row save-row"><input id="studytitle" placeholder="Give these notes a title"><button class="action" id="saveStudy">Save notes</button></div>
+      </div>
+    </section>
+
+    <section class="window" id="game" aria-label="Game room" aria-hidden="true">
+      <div class="titlebar"><div class="winname"><i>♧</i> Game room</div><div class="wincontrols"><button data-min aria-label="Minimize">—</button><button data-close class="close" aria-label="Close">×</button></div></div>
+      <div class="content">
+        <div class="eyebrow">A change of pace</div><h2>Clear your head.</h2>
+        <p class="sub">A short break can be part of good work. Pick something to play.</p>
+        <div class="gamegrid">
+          <button class="gamecard" id="reaction"><span class="gameicon">◉</span><b>Reaction Rush</b><p>How quick are your reflexes? Find out.</p></button>
+          <button class="gamecard" id="memory"><span class="gameicon">▦</span><b>Memory Grid</b><p>Watch, remember, and repeat the pattern.</p></button>
+        </div>
+        <div class="panel game-panel">
+          <b id="gameheading">Choose your game</b>
+          <p id="gamedesc" class="sub compact">Your next little challenge is waiting.</p>
+          <div class="row"><button class="action" id="gameStart">Play</button><span id="gamescore" class="score"></span></div>
+          <div class="gamearea" id="gamearea"><button class="target" id="target" aria-label="Click target"></button><div id="gameoverlay" class="gameoverlay">The game will appear here.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="ai" aria-label="AI desk" aria-hidden="true">
+      <div class="titlebar"><div class="winname"><i>✳</i> AI desk</div><div class="wincontrols"><button data-min aria-label="Minimize">—</button><button data-close class="close" aria-label="Close">×</button></div></div>
+      <div class="content">
+        <div class="eyebrow">A thinking partner</div><h2>Let's work it out.</h2>
+        <p class="sub">Ask a question, explore an idea, or get unstuck on something.</p>
+        <div class="panel">
+          <div class="sectionlabel">YOUR CONVERSATION</div>
+          <div class="chat" id="chat"><div class="bubble">Hey. What are you working on today? I can help you break down a topic, make practice questions, or plan your next study session.</div></div>
+          <div class="row"><input id="prompt" placeholder="Write your question here..." aria-label="Your question"><button class="action" id="send">Send ↗</button></div>
+          <p class="sub compact note">Demo mode · Replies are local examples, not live AI answers. Connect an AI service to enable real responses.</p>
+        </div>
+        <div class="row suggestions"><button class="action soft suggestion">Help me understand a topic</button><button class="action soft suggestion">Make a short quiz</button></div>
+      </div>
+    </section>
+
+    <section class="window" id="files" aria-label="Your library" aria-hidden="true">
+      <div class="titlebar"><div class="winname"><i>▤</i> Your library</div><div class="wincontrols"><button data-min aria-label="Minimize">—</button><button data-close class="close" aria-label="Close">×</button></div></div>
+      <div class="content">
+        <div class="eyebrow">Keep the useful things</div><h2>Your library.</h2>
+        <p class="sub">Notes and resources you've saved along the way.</p>
+        <input id="fileSearch" placeholder="Search your saved materials..." aria-label="Search saved materials">
+        <div class="materials" id="materiallist"><div class="sub">Nothing here just yet. Save some notes from the Study room.</div></div>
+        <div class="panel import-panel"><b>Bring in a file</b><p class="sub compact">TXT, Markdown, and CSV files are supported.</p><input id="fileupload" type="file" accept=".txt,.md,.csv" aria-label="Import a text file"></div>
+      </div>
+    </section>
+
+    <footer class="taskbar">
+      <button class="start" id="home" title="Desktop" aria-label="Desktop">◈</button>
+      <button data-open="study" title="Study room" aria-label="Study room">◷</button>
+      <button data-open="game" title="Game room" aria-label="Game room">♧</button>
+      <button data-open="ai" title="AI desk" aria-label="AI desk">✳</button>
+      <button data-open="files" title="Library" aria-label="Library">▤</button>
+      <div class="tasktime" id="tasktime">--:--<br><span id="taskdate">--/--/----</span></div>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
